@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///Users/alberta.bosco/Downloads/revenue_calculator%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayHere Revenue Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .inputs-section {
+            padding: 40px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .results-section {
+            padding: 40px;
+            background: white;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .slider-container {
+            margin-top: 10px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e1e5e9;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        .result-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .highlight-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+        
+        .breakdown {
+            margin-top: 30px;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+        }
+        
+        .assumptions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .assumptions h4 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+        
+        .assumptions ul {
+            list-style: none;
+            font-size: 13px;
+            color: #856404;
+        }
+        
+        .assumptions li {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .inputs-section {
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h1>PayHere Revenue Calculator</h1>
+            <p>Calculate your potential payment processing revenue with PaySuite</p>
+        </div>
+        
+        <div class="content">
+            <div class="inputs-section">
+                <h2 class="section-title">Your Business Metrics</h2>
+                
+                <div class="input-group">
+                    <label for="customers">Number of Active Customers</label>
+                    <input type="number" id="customers" value="1000" min="0">
+                </div>
+                
+                <div class="input-group">
+                    <label for="invoicesPerMonth">Average Invoices per Customer/Month</label>
+                    <input type="number" id="invoicesPerMonth" value="2" min="0" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="avgInvoiceValue">Average Invoice Value (£)</label>
+                    <input type="number" id="avgInvoiceValue" value="500" min="0">
+                </div>
+                
+                <div class="input-group">
+                    <label for="adoptionRate">PayHere Adoption Rate (%)</label>
+                    <input type="range" id="adoptionRate" class="slider" min="0" max="100" value="25">
+                    <div style="text-align: center; margin-top: 5px; font-weight: bold; color: #667eea;">
+                        <span id="adoptionDisplay">25%</span>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="revenueShare">Revenue Share Rate (%)</label>
+                    <input type="range" id="revenueShare" class="slider" min="0.5" max="3.0" value="1.5" step="0.1">
+                    <div style="text-align: center; margin-top: 5px; font-weight: bold; color: #667eea;">
+                        <span id="revenueDisplay">1.5%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">Revenue Projections</h2>
+                
+                <div class="result-card highlight-card">
+                    <div class="result-value" id="annualRevenue">£45,000</div>
+                    <div class="result-label">Annual Revenue</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-value" id="monthlyRevenue">£3,750</div>
+                    <div class="result-label">Monthly Revenue</div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-value" id="transactionVolume">£3,000,000</div>
+                    <div class="result-label">Annual Transaction Volume</div>
+                </div>
+                
+                <div class="breakdown">
+                    <h4>Monthly Breakdown</h4>
+                    <div class="breakdown-item">
+                        <span>Total Monthly Invoices:</span>
+                        <span id="totalInvoices">2,000</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>PayHere Transactions:</span>
+                        <span id="payHereTransactions">500</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Processing Volume:</span>
+                        <span id="processingVolume">£250,000</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Your Revenue Share:</span>
+                        <span id="revenueShareAmount">£3,750</span>
+                    </div>
+                </div>
+                
+                <div class="assumptions">
+                    <h4>Calculation Assumptions</h4>
+                    <ul>
+                        <li>• Revenue share based on negotiated PaySuite rates</li>
+                        <li>• Adoption rates typically range 20-40% in first year</li>
+                        <li>• Processing costs and compliance handled by PaySuite</li>
+                        <li>• Revenue compounds as customer base grows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCalculations() {
+            const customers = parseInt(document.getElementById('customers').value) || 0;
+            const invoicesPerMonth = parseFloat(document.getElementById('invoicesPerMonth').value) || 0;
+            const avgInvoiceValue = parseFloat(document.getElementById('avgInvoiceValue').value) || 0;
+            const adoptionRate = parseFloat(document.getElementById('adoptionRate').value) / 100;
+            const revenueShare = parseFloat(document.getElementById('revenueShare').value) / 100;
+            
+            // Update display values
+            document.getElementById('adoptionDisplay').textContent = Math.round(adoptionRate * 100) + '%';
+            document.getElementById('revenueDisplay').textContent = (revenueShare * 100).toFixed(1) + '%';
+            
+            // Calculations
+            const totalMonthlyInvoices = customers * invoicesPerMonth;
+            const payHereMonthlyTransactions = Math.round(totalMonthlyInvoices * adoptionRate);
+            const monthlyProcessingVolume = payHereMonthlyTransactions * avgInvoiceValue;
+            const monthlyRevenue = monthlyProcessingVolume * revenueShare;
+            const annualRevenue = monthlyRevenue * 12;
+            const annualTransactionVolume = monthlyProcessingVolume * 12;
+            
+            // Update results
+            document.getElementById('annualRevenue').textContent = '£' + annualRevenue.toLocaleString('en-GB', {maximumFractionDigits: 0});
+            document.getElementById('monthlyRevenue').textContent = '£' + monthlyRevenue.toLocaleString('en-GB', {maximumFractionDigits: 0});
+            document.getElementById('transactionVolume').textContent = '£' + annualTransactionVolume.toLocaleString('en-GB', {maximumFractionDigits: 0});
+            
+            // Update breakdown
+            document.getElementById('totalInvoices').textContent = totalMonthlyInvoices.toLocaleString('en-GB');
+            document.getElementById('payHereTransactions').textContent = payHereMonthlyTransactions.toLocaleString('en-GB');
+            document.getElementById('processingVolume').textContent = '£' + monthlyProcessingVolume.toLocaleString('en-GB', {maximumFractionDigits: 0});
+            document.getElementById('revenueShareAmount').textContent = '£' + monthlyRevenue.toLocaleString('en-GB', {maximumFractionDigits: 0});
+        }
+        
+        // Add event listeners
+        document.getElementById('customers').addEventListener('input', updateCalculations);
+        document.getElementById('invoicesPerMonth').addEventListener('input', updateCalculations);
+        document.getElementById('avgInvoiceValue').addEventListener('input', updateCalculations);
+        document.getElementById('adoptionRate').addEventListener('input', updateCalculations);
+        document.getElementById('revenueShare').addEventListener('input', updateCalculations);
+        
+        // Initial calculation
+        updateCalculations();
+    </script>
+
+</body></html>
